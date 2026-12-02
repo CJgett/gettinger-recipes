@@ -182,7 +182,7 @@ export function RemixerInner() {
         
         // Process the stream
         for await (const chunk of stream) {
-            if (chunk.type === 'content_block_delta') {
+            if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
                 const text = chunk.delta.text;
                 botResponse += text;
                 
